@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Material Design 3 (M3) Adaptive Design Tokens — Edgar Magaña
+   High-contrast tonal surfaces, WCAG 2.2 AA+ verified pairings, Light & Dark.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* M3 Primary — Google Sapphire Blue */
+  --md-sys-color-primary: #0b57d0;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #d3e3fd;
+  --md-sys-color-on-primary-container: #041e49;
+
+  /* M3 Secondary — Neutral Tonal Slate */
+  --md-sys-color-secondary: #475569;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #e8eef6;
+  --md-sys-color-on-secondary-container: #142236;
+
+  /* M3 Tertiary — Applied AI Emerald Teal */
+  --md-sys-color-tertiary: #006a60;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #c4f1e9;
+  --md-sys-color-on-tertiary-container: #00201c;
+
+  /* M3 Surfaces & Tonal Elevation */
+  --md-sys-color-surface: #f8fafc;
+  --md-sys-color-surface-dim: #edf1f7;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f3f6fb;
+  --md-sys-color-surface-container: #eaf0f8;
+  --md-sys-color-surface-container-high: #e1e9f4;
+
+  /* M3 Text & Outlines */
+  --md-sys-color-on-surface: #111827;
+  --md-sys-color-on-surface-variant: #44474e;
+  --md-sys-color-outline: #74777f;
+  --md-sys-color-outline-variant: #cfd7e3;
+
+  /* M3 State Layer Opacities & Shadows */
+  --md-state-hover: rgba(11, 87, 208, 0.08);
+  --md-state-pressed: rgba(11, 87, 208, 0.12);
+  --md-focus-ring: #0b57d0;
+  --md-elevation-1: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.08);
+  --md-elevation-2: 0 4px 12px rgba(15, 23, 42, 0.07), 0 2px 4px rgba(15, 23, 42, 0.05);
+  --md-elevation-3: 0 12px 28px rgba(15, 23, 42, 0.1), 0 4px 10px rgba(15, 23, 42, 0.06);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Roboto Flex', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* M3 Shape Scale */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* Layout & Spacing */
+  --container-max: 1180px;
+  --nav-height: 68px;
+  --bottom-nav-height: 68px;
+
+  /* M3 Emphasized Motion */
+  --motion-fast: 160ms cubic-bezier(0.2, 0, 0, 1);
+  --motion-standard: 260ms cubic-bezier(0.2, 0, 0, 1);
+  --motion-emphasized: 380ms cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+
+/* M3 Adaptive High-Contrast Dark Theme */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --md-sys-color-primary: #a8c7fa;
+  --md-sys-color-on-primary: #062e6f;
+  --md-sys-color-primary-container: #0842a0;
+  --md-sys-color-on-primary-container: #d3e3fd;
+
+  --md-sys-color-secondary: #c2c9d6;
+  --md-sys-color-on-secondary: #1e293b;
+  --md-sys-color-secondary-container: #263244;
+  --md-sys-color-on-secondary-container: #dce5f2;
+
+  --md-sys-color-tertiary: #7cd8c9;
+  --md-sys-color-on-tertiary: #003731;
+  --md-sys-color-tertiary-container: #005048;
+  --md-sys-color-on-tertiary-container: #b4f0e5;
+
+  --md-sys-color-surface: #0f131a;
+  --md-sys-color-surface-dim: #0b0e14;
+  --md-sys-color-surface-container-lowest: #131822;
+  --md-sys-color-surface-container-low: #171d28;
+  --md-sys-color-surface-container: #1d2432;
+  --md-sys-color-surface-container-high: #252e3f;
+
+  --md-sys-color-on-surface: #e8edf5;
+  --md-sys-color-on-surface-variant: #b4bece;
+  --md-sys-color-outline: #8d97a8;
+  --md-sys-color-outline-variant: #2c3547;
+
+  --md-state-hover: rgba(168, 199, 250, 0.1);
+  --md-state-pressed: rgba(168, 199, 250, 0.16);
+  --md-focus-ring: #a8c7fa;
+  --md-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
+  --md-elevation-2: 0 6px 16px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.28);
+  --md-elevation-3: 0 14px 32px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.34);
+}

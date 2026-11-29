@@ -1,233 +1,302 @@
-.header-navigation-portfolio {
-    color: var(--medium-purple);
+/* ==========================================================================
+   Portfolio Deep-Dive Reader Stylesheet — Material Design 3
+   Two-column sticky Table of Contents rail + filterable case study cards.
+   ========================================================================== */
+
+.portfolio-hero {
+  padding-block: 44px 36px;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  background-color: var(--md-sys-color-surface-container-low);
 }
 
-
-.body-nav {
-    min-width: 320px;
-    max-width: 768px;
-    margin: 0 auto;
-    font-size: 2rem;
-    padding: 20px 20px 20px;
+.portfolio-hero__top {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 780px;
+  margin-bottom: 24px;
 }
 
-.btn {
-    padding: 5px;
-    text-decoration: none;
+.portfolio-hero__title {
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
-
-.body-wrapper {
-    
-    min-width: 320px;
-    max-width: 768px;
-    padding-left: 10px;
-    padding-right: 10px;
-    margin: 0 auto;
+.portfolio-hero__lead {
+  font-size: 1.05rem;
+  color: var(--md-sys-color-on-surface-variant);
 }
 
-.body-wrapper h3 {
-    margin: 0 auto;
-    font-size: 2.5rem;
-    padding: 20px 20px 20px;
-    
+.portfolio-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
 }
 
-.body-wrapper hr {
-    border: 0.5px solid var(--medium-purple);
+.portfolio-count {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--md-sys-color-on-surface-variant);
 }
 
-
-/*Section 1 Style*/
-
-.body-section1 .body-section1-table-1 {
-    padding: 10px 10px 10px;
-    border: 0px;
-    
+/* Two-column Reader Layout */
+.reader-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 36px;
+  padding-block: 44px 72px;
+  align-items: start;
 }
 
-
-.body-section1 .body-section1-table-1-col1 {
-    font-size: 1.8rem;
-    font-weight: bold;
-    text-align: left;
+/* Sticky Table of Contents Rail */
+.toc-rail {
+  position: sticky;
+  top: calc(var(--nav-height) + 24px);
+  background-color: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--radius-lg);
+  padding: 18px;
 }
 
-.body-section1 .body-section1-table-1-col2 {
-    font-size: 1.5rem;
-    text-align: justify;
-
+.toc-rail__title {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--md-sys-color-on-surface-variant);
+  padding: 0 10px 10px;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  margin-bottom: 10px;
 }
 
+.toc-rail__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
 
-.body-section1 .body-section1-table-1 th, td {
-    padding: 15px;
-    vertical-align: top;
+.toc-rail__item.is-hidden {
+  display: none;
+}
+
+.toc-rail__link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background-color var(--motion-fast), color var(--motion-fast);
+}
+
+.toc-rail__link:hover {
+  background-color: var(--md-state-hover);
+  color: var(--md-sys-color-on-surface);
+  text-decoration: none;
+}
+
+.toc-rail__link.is-active {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  font-weight: 600;
+}
+
+.toc-rail__year {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  opacity: 0.85;
+}
+
+/* Case Study Cards */
+.case-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.case-card {
+  background-color: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--radius-xl);
+  padding: 30px 32px;
+  box-shadow: var(--md-elevation-1);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.case-card.is-hidden {
+  display: none;
+}
+
+.case-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.case-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.meta-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.meta-pill--accent {
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.meta-pill--primary {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.case-card__title {
+  font-size: clamp(1.32rem, 2.3vw, 1.65rem);
+  line-height: 1.24;
+}
+
+/* Key Outcome Highlights Row */
+.case-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.case-metric {
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.case-metric__num {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--md-sys-color-primary);
+  display: block;
+  line-height: 1.15;
+}
+
+.case-metric--ai .case-metric__num {
+  color: var(--md-sys-color-tertiary);
+}
+
+.case-metric__label {
+  font-size: 0.8rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Structured Details Grid (Replaces Legacy HTML Tables) */
+.case-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  padding-top: 20px;
+}
+
+.case-section {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.case-section__label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--md-sys-color-on-surface-variant);
+  padding-top: 3px;
+}
+
+.case-section__content {
+  font-size: 0.95rem;
+  color: var(--md-sys-color-on-surface);
+}
+
+.case-section__content p {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.case-section__content ul {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.case-section__content strong {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 600;
+}
+
+.case-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.back-top-link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (max-width: 980px) {
+  .reader-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 
-
-/*Section 2 Style*/
-
-.body-section2 .body-section2-table-1 {
-    padding: 10px 10px 10px;
-    border: 0px;
-    
-}
-
-
-.body-section2 .body-section2-table-1-col1 {
-    font-size: 1.8rem;
-    font-weight: bold;
-    text-align: left;
-}
-
-.body-section2 .body-section2-table-1-col2 {
-    font-size: 1.5rem;
-    text-align: justify;
-
-}
-
-
-.body-section2 .body-section2-table-1 th, td {
-    padding: 15px;
-    vertical-align: top;
+  .toc-rail {
+    position: static;
   }
 
-
-/*Section 3 Style*/
-
-.body-section3 .body-section3-table-1 {
-    padding: 10px 10px 10px;
-    border: 0px;
-    
+  .toc-rail__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
 }
 
-
-.body-section3 .body-section3-table-1-col1 {
-    font-size: 1.8rem;
-    font-weight: bold;
-    text-align: left;
-}
-
-.body-section3 .body-section3-table-1-col2 {
-    font-size: 1.5rem;
-    text-align: justify;
-
-}
-
-
-.body-section3 .body-section3-table-1 th, td {
-    padding: 15px;
-    vertical-align: top;
+@media (max-width: 640px) {
+  .case-card {
+    padding: 22px 18px;
   }
 
-
-/*Section 4 Style*/
-
-.body-section4 .body-section4-table-1 {
-    padding: 10px 10px 10px;
-    border: 0px;
-    
-}
-
-
-.body-section4 .body-section4-table-1-col1 {
-    font-size: 1.8rem;
-    font-weight: bold;
-    text-align: left;
-}
-
-.body-section4 .body-section4-table-1-col2 {
-    font-size: 1.5rem;
-    text-align: justify;
-
-}
-
-
-.body-section4 .body-section4-table-1 th, td {
-    padding: 15px;
-    vertical-align: top;
+  .case-section {
+    grid-template-columns: 1fr;
+    gap: 6px;
   }
-
-
-/*Section 5 Style*/
-
-.body-section5 .body-section5-table-1 {
-    padding: 10px 10px 10px;
-    border: 0px;
-    
 }
-
-
-.body-section5 .body-section5-table-1-col1 {
-    font-size: 1.8rem;
-    font-weight: bold;
-    text-align: left;
-}
-
-.body-section5 .body-section5-table-1-col2 {
-    font-size: 1.5rem;
-    text-align: justify;
-
-}
-
-
-.body-section5 .body-section5-table-1 th, td {
-    padding: 15px;
-    vertical-align: top;
-  }
-
-
-/*Section 6 Style*/
-
-.body-section6 .body-section6-table-1 {
-    padding: 10px 10px 10px;
-    border: 0px;
-    
-}
-
-
-.body-section6 .body-section6-table-1-col1 {
-    font-size: 1.8rem;
-    font-weight: bold;
-    text-align: left;
-}
-
-.body-section6 .body-section6-table-1-col2 {
-    font-size: 1.5rem;
-    text-align: justify;
-
-}
-
-
-.body-section6 .body-section6-table-1 th, td {
-    padding: 15px;
-    vertical-align: top;
-  }
-
-  /*Section 7 Style*/
-
-.body-section7 .body-section7-table-1 {
-    padding: 10px 10px 10px;
-    border: 0px;
-    
-}
-
-
-.body-section7 .body-section7-table-1-col1 {
-    font-size: 1.8rem;
-    font-weight: bold;
-    text-align: left;
-}
-
-.body-section7 .body-section7-table-1-col2 {
-    font-size: 1.5rem;
-    text-align: justify;
-
-}
-
-
-.body-section7 .body-section7-table-1 th, td {
-    padding: 15px;
-    vertical-align: top;
-  }
